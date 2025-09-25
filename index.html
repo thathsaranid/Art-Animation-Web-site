@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pallet Ross</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Montserrat -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; /* horizontal scroll hide */
+  
+}
+
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Floating animations (optional for other cards) */
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes tilt {
+    0%, 100% { transform: rotate(-5deg) translateY(0); }
+    50% { transform: rotate(5deg) translateY(-12px); }
+  }
+  @keyframes pulseScale {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  /* Card 7: center → top → right */
+ @keyframes card7Path {
+    0% { transform: translate(-50%, 100vh) scale(0.5); opacity: 0; } /* Start from hero center bottom */
+    40% { transform: translate(0, -50px) scale(1); opacity: 1; }       /* Move up a bit */
+  }
+
+    /* Cards 6 → 1: right → left under Card 7 */
+  @keyframes rightToLeft {
+    0% {
+      transform: translateX(300px);
+      opacity: 0;         /* මුලින්ම පෙනෙන්නෙ නෑ */
+      visibility: hidden;  /* element hide */
+    }
+    1% {
+      visibility: visible; /* animation start වුණු විට show */
+    }
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  /* Animate cards */
+  .animate-card {
+    animation: rightToLeft 1s ease forwards; /* forwards = final state stays */
+  }
+
+
+   @keyframes fadeLeft {
+      0% { opacity: 0; transform: translateX(50px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+  .animate-float { animation: float 5s ease-in-out infinite; }
+  .animate-tilt { animation: tilt 6s ease-in-out infinite; }
+  .animate-pulseScale { animation: pulseScale 4s ease-in-out infinite; }
+
+  /* Animate Card 7 with complex path */
+  .animate-card7 {
+    animation: card7Path 1.8s ease forwards;
+  }
+
+  /* Animate other cards from right → left */
+  .animate-card {
+  animation: rightToLeft 1s ease forwards, fadeLeft 1s ease forwards;
+  }
+
+  /* Stagger delays for Cards 6 → 1 */
+  .delay-1 { animation-delay: 0.2s; }
+  .delay-2 { animation-delay: 0.4s; }
+  .delay-3 { animation-delay: 0.6s; }
+  .delay-4 { animation-delay: 0.8s; }
+  .delay-5 { animation-delay: 1s; }
+  .delay-6 { animation-delay: 1.2s; }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+   @keyframes fade-left {
+    0% {
+      opacity: 0;
+      transform: translateX(-50px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .animate-fade-left {
+    animation: fade-left 1s ease-out forwards;
+  }
+
+  @keyframes cardRise {
+    0% {
+      transform: translateY(60px) scale(0.8);
+      opacity: 0;
+      z-index: 0;
+    }
+    100% {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      z-index: 10;
+    }
+  }
+  .animate-card {
+    animation: cardRise 0.8s ease-out forwards;
+  }
+
+  @keyframes fadeUpCard {
+  0% {
+    opacity: 0;
+    transform: translateY(50px) rotate(var(--tw-rotate));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--tw-rotate));
+  }
+}
+
+.animate-card {
+  animation: fadeUpCard 0.8s ease forwards;
+}
+
+
+  @keyframes marquee-Right {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  .animate-marquee-right {
+    animation: marquee-Right 20s linear infinite;
+  }
+
+    @keyframes fadeUpDiagonal {
+      0% {
+        opacity: 0;
+        transform: translate(100px, 100px); /* right bottom */
+      }
+      100% {
+        opacity: 1;
+        transform: translate(0, 0); /* normal position */
+      }
+  }
+
+  /* Left side marquee (←) */
+  @keyframes marqueeLeft {
+    0%   { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+  .animate-marquee-left {
+    animation: marqueeLeft 20s linear infinite;
+  }
+
+    .animate-fade-up-diagonal {
+      animation: fadeUpDiagonal 1s ease-out forwards;
+    }
+
+    /* Delay for staggered effect */
+    .delay-1 { animation-delay: 0.2s; }
+    .delay-2 { animation-delay: 0.4s; }
+    .delay-3 { animation-delay: 0.6s; }
+    .delay-4 { animation-delay: 0.8s; }
+    .delay-5 { animation-delay: 1s; }
+
+    .animate-fall {
+  animation: fall 0.8s ease-out forwards;
+}
+
+    @keyframes fall {
+      0% {
+        opacity: 0;
+        transform: translateY(-100px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom animation-delay utilities */
+    .delay-0   { animation-delay: 0ms; }
+    .delay-400 { animation-delay: 400ms; }
+    .delay-800 { animation-delay: 800ms; }
+    .delay-1200 { animation-delay: 1200ms; }
+    .delay-1600 { animation-delay: 1600ms; }
+    .delay-2000 { animation-delay: 2000ms; }
+
+    @keyframes bounceY {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  .bounce {
+    animation: bounceY 2s infinite;
+  }
+
+  /* Different delays for each box */
+  .delay-1 { animation-delay: 0s; }
+  .delay-2 { animation-delay: 0.3s; }
+  .delay-3 { animation-delay: 0.6s; }
+  .delay-4 { animation-delay: 0.9s; }
+  .delay-5 { animation-delay: 1.2s; }
+  .delay-6 { animation-delay: 1.5s; }
+  .delay-7 { animation-delay: 1.8s; }
+  .delay-8 { animation-delay: 2.1s; }
+  .delay-9 { animation-delay: 2.4s; }
+  .delay-10 { animation-delay: 2.7s; }
+
+  @keyframes fadeInScale {
+  0% { transform: scale(1); opacity: 0; }
+  50% { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeOut {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 0.5; }
+}
+
+.fade-in-scale {
+  animation: fadeInScale 3s ease-in-out infinite;
+}
+
+.fade-out {
+  animation: fadeOut 3s ease-in-out infinite;
+}
+
+@keyframes pulseZoom {
+  0%   { transform: scale(1); opacity: 0.8; }
+  50%  { transform: scale(2); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.8; }
+}
+
+.highlight-img {
+  animation: pulseZoom 4s ease-in-out infinite;
+}
+
+ @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+  .animate-marquee {
+    animation: marquee 20s linear infinite;
+  }
+</style>
+
+</head>
+<body class="bg-gray-50 font-[Montserrat]">
+
+  <!-- Navbar -->
+  <nav class="flex items-center justify-between px-6 py-4 mx-auto max-w-7xl">
+    <div class="flex items-center gap-4 ">
+      <div class="w-6 h-6 rounded-full bg-gradient-to-r from-indigo-500 to-teal-400"></div>
+      <span class="text-lg font-bold">Pallet Ross</span>
+    </div>
+    <ul class="items-center hidden gap-8 font-semibold text-black pl-28 md:flex">
+      <li><a href="#">Get Started</a></li>
+      <li><a href="#">Create strategy</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#">Solution</a></li>
+      <li><a href="#">E-Commerce</a></li>
+
+      <li><!-- Profile Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-gray-600 bg-gray-200 rounded-full" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+            d="M5.121 17.804A13.937 13.937 0 0112 15c2.486 0 4.8.64 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+      </li>
+
+      <li>
+        <!-- Bug Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-gray-600 bg-gray-200 rounded-full" fill="none" viewBox="0 0 24 24" stroke="currentColor" >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+            d="M12 12.75c1.148 0 2.278.08 3.383.237 1.037.146 1.866.966 1.866 2.013 0 3.728-2.35 6.75-5.25 6.75S6.75 18.728 6.75 15c0-1.046.83-1.867 1.866-2.013A24.204 24.204 0 0 1 12 12.75Zm0 0c2.883 0 5.647.508 8.207 1.44a23.91 23.91 0 0 1-1.152 6.06M12 12.75c-2.883 0-5.647.508-8.208 1.44.125 2.104.52 4.136 1.153 6.06M12 12.75a2.25 2.25 0 0 0 2.248-2.354M12 12.75a2.25 2.25 0 0 1-2.248-2.354M12 8.25c.995 0 1.971-.08 2.922-.236.403-.066.74-.358.795-.762a3.778 3.778 0 0 0-.399-2.25M12 8.25c-.995 0-1.97-.08-2.922-.236-.402-.066-.74-.358-.795-.762a3.734 3.734 0 0 1 .4-2.253M12 8.25a2.25 2.25 0 0 0-2.248 2.146M12 8.25a2.25 2.25 0 0 1 2.248 2.146M8.683 5a6.032 6.032 0 0 1-1.155-1.002c.07-.63.27-1.222.574-1.747m.581 2.749A3.75 3.75 0 0 1 15.318 5m0 0c.427-.283.815-.62 1.155-.999a4.471 4.471 0 0 0-.575-1.752M4.921 6a24.048 24.048 0 0 0-.392 3.314c1.668.546 3.416.914 5.223 1.082M19.08 6c.205 1.08.337 2.187.392 3.314a23.882 23.882 0 0 1-5.223 1.082"  />
+        </svg>
+      </li> 
+    </ul>
+    
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative flex flex-col items-center px-6 py-10 text-center">
+    <h1 class="text-4xl font-bold leading-tight text-black whitespace-pre-line md:text-6xl ">
+      A place to display your 
+      masterpiece.
+    </h1>
+
+    <!-- Floating tags -->
+    <span class="absolute px-4 py-1 text-sm font-medium text-white bg-blue-600 rounded-full left-1/4 top-1/3 animate-float delay-1">
+      @coplin
+    </span>
+    <span class="absolute px-4 py-1 text-sm font-medium text-white bg-green-500 rounded-full right-1/4 top-1/3 animate-float delay-2">
+      @andrea
+    </span>
+
+    <!-- Animated Image Cards -->
+    <div class="flex flex-wrap justify-center mt-12 -space-x-10 -space-y-2">
+      
+      <!-- Cards 6 → 1: From right to left below Card 7 -->
+      <div class="bg-center bg-cover shadow-lg -rotate-12 size-48 rounded-xl animate-card delay-6" style="background-image: url('img/Card 1.jpeg');"></div>
+      <div class="bg-center bg-cover shadow-lg -rotate-6 size-48 rounded-xl animate-card delay-5" style="background-image: url('img/Card 2.jpeg');"></div>
+      <div class="bg-center bg-cover shadow-lg -rotate-3 size-48 rounded-xl animate-card delay-4" style="background-image: url('img/Card 3.jpeg');"></div>
+      <div class="rotate-0 bg-center bg-cover shadow-lg size-48 rounded-xl animate-card delay-3" style="background-image: url('img/Card 4.jpeg');"></div>
+      <div class="bg-center bg-cover shadow-lg rotate-3 size-48 rounded-xl animate-card delay-2" style="background-image: url('img/Card 5.jpeg');"></div>
+      <div class="bg-center bg-cover shadow-lg rotate-6 size-48 rounded-xl animate-card delay-1" style="background-image: url('img/Card 6.jpeg');"></div>
+
+      <!-- Card 7: From hero center to right/top -->
+      <div class="bg-center bg-cover shadow-lg rotate-12 size-48 rounded-xl animate-card7" style="background-image: url('img/Card 7.jpeg');"></div>
+    </div>
+        
+
+    <!-- Subtext -->
+    <p class="mt-10 text-gray-600 whitespace-pre-line">
+      Artists can display their masterpieces, and buyers can discover and
+      purchase works that resonate with them. 
+    </p>
+
+    <!-- CTA -->
+    <div class="flex gap-6 mt-6">
+      <button class="px-6 py-3 font-semibold text-white transition bg-black rounded-full shadow-lg hover:bg-gray-800">
+        Join for $999/m
+      </button>
+      <a href="#" class="flex items-center gap-2 px-6 py-3 font-semibold text-black bg-gray-400 rounded-full shadow-lg hover:underline">
+        Read more →
+      </a>
+    </div>
+  </section>
+
+<!--Section 1-->
+<section class="relative py-10 bg-white">
+    <div class="px-6 mx-auto max-w-7xl">
+      <!-- Heading -->
+      <div class="mb-12 text-left animate-fade-left">
+        <p class="mt-0.5 text-black">E-COMMERCE</p>
+        <h1 class="font-semibold text-black whitespace-pre-line text-7xl">
+          Showcase, Sell, 
+          <span class="text-red-600">& acquire arts</span> 
+          to our marketplace.
+        </h1>
+        <p class="text-left text-black whitespace-pre-line ">
+          Dynamic community where artists and 
+          buyers seamlessly merge. ArtFusion 
+          brings together creators and 
+          enthusiasts to share creativity.
+        </p>
+        <div class="flex justify-start gap-4 mt-12">
+          <button class="px-6 py-2 text-white transition bg-black rounded-full hover:bg-gray-800">Join for $9.99/m</button>
+          <button class="px-6 py-2 text-gray-700 transition bg-gray-200 rounded-full hover:bg-gray-300">Read more</button>
+        </div>
+      </div>
+
+ <!-- Overlapping Cards on Right -->
+  <div class="absolute bottom-0 right-0">
+
+    <!-- Card 1 -->
+    <div class="absolute overflow-hidden bg-red-500 shadow-lg opacity-0 right-48 bottom-24 size-72 rounded-xl animate-card" style="animation-delay:0.2s;">
+      <img src="img/Card 1.jpeg" alt="Art 1" class="object-cover w-full h-full">
+      <span class="absolute z-10 px-2 py-1 text-xs text-white bg-red-600 rounded-full -top-1 left-2">@howard</span>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="absolute overflow-hidden bg-white shadow-lg opacity-0 bottom-20 right-44 size-72 rounded-xl animate-card" style="animation-delay:0.4s;">
+      <img src="img/Card 2.jpeg" alt="Art 2" class="object-cover w-full h-full">
+    </div>
+
+    <!-- Card 3 -->
+    <div class="absolute overflow-hidden bg-white shadow-lg opacity-0 bottom-16 right-40 size-72 rounded-xl animate-card" style="animation-delay:0.6s;">
+      <img src="img/Card 3.jpeg" alt="Art 3" class="object-cover w-full h-full">
+      <span class="absolute z-10 px-2 py-1 text-xs text-white bg-black rounded-full -top-1 left-2">@robin</span>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="absolute overflow-hidden bg-white shadow-lg opacity-0 bottom-12 right-36 size-72 rounded-xl animate-card" style="animation-delay:0.8s;">
+      <img src="img/Card 4.jpeg" alt="Art 4" class="object-cover w-full h-full">
+    </div>
+
+    <!-- Card 5 -->
+    <div class="absolute overflow-hidden bg-white shadow-lg opacity-0 bottom-8 right-32 size-72 rounded-xl animate-card" style="animation-delay:1s;">
+      <img src="img/Card 5.jpeg" alt="Art 5" class="object-cover w-full h-full">
+    </div>
+
+    <!-- Card 6 -->
+    <div class="absolute overflow-hidden bg-white shadow-lg opacity-0 bottom-4 right-28 size-72 rounded-xl animate-card" style="animation-delay:1.2s;">
+      <img src="img/Card 6.jpeg" alt="Art 6" class="object-cover w-full h-full">
+    </div>
+
+    <!-- Card 7 -->
+    <div class="absolute bottom-0 overflow-hidden bg-white shadow-lg opacity-0 right-24 size-72 rounded-xl animate-card" style="animation-delay:1.4s;">
+      <img src="img/Card 7.jpeg" alt="Art 7" class="object-cover w-full h-full">
+    </div>
+
+  </div>
+
+</section>
+
+<!--Section 2-->
+<section class="relative py-10 bg-white">
+  <div class="px-4 mx-auto max-w-7xl">
+    
+    <div class="flex flex-col text-left">
+      <!-- Top text -->
+      <p class="mb-1 text-black animate-fade-left">CLASS BY REATHA C. PHELAN</p> <!-- mb-1 → very small gap -->
+      
+      <h1 class="mb-10 font-semibold text-black whitespace-pre-line text-7xl animate-fade-left">
+        Gateway to
+        artist people
+      </h1> <!-- mb-10 → more gap before box -->
+      
+      <!-- Box -->
+      <div class="relative transition-transform duration-300 bg-orange-600 bg-center bg-cover shadow-xl rounded-2xl h-[350px] hover:shadow-2xl hover:-translate-y-2 animate-fade-up">
+
+
+        <div class="relative grid w-full h-full grid-cols-3">
+          
+          <!-- Column 1 -->
+          <div class="flex flex-col justify-between h-full p-5">
+            <!-- Top Left Pin (as image) -->
+            <div class="mt-2 ml-2">
+              <img src="img/section2 imgL.png" alt="Pin" class="object-contain w-28 h-28" />
+            </div>
+            <!-- Bottom Left Watch Button -->
+            <div class="mb-2 ml-2">
+              <button class="px-3 py-1 text-black bg-white rounded-full">Watch</button>
+            </div>
+          </div>
+          
+          <!-- Column 2 (Middle) -->
+          <div class="relative flex items-end justify-center rounded">
+            <img src="img/section2 img1.png" alt="Enam Image" class="object-contain  rounded w-[480px] h-[350px]" />
+          </div>
+                    
+          <!-- Column 3 (Right) -->
+          <div class="flex flex-col items-end justify-between h-full p-5">
+            <!-- Top Right -->
+            <div class="mt-2 mr-2">
+              <button class="flex items-center justify-center w-10 h-10 text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" 
+                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" 
+                    class="w-16 h-16">
+                  <path stroke-linecap="round" stroke-linejoin="round" 
+                        d="M6.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM18.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Bottom Right: Back/Forward icons -->
+            <div class="flex gap-2 mb-2 mr-2">
+
+              <!-- Back Button -->
+              <button class="flex items-center justify-center w-10 h-10 text-black bg-white rounded-full shadow">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" 
+                    viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" 
+                    class="w-5 h-5">
+                  <path stroke-linecap="round" stroke-linejoin="round" 
+                        d="M15.75 19.5 8.25 12l7.5-7.5" />
+                </svg>
+              </button>
+
+              <!-- Forward Button -->
+              <button class="flex items-center justify-center w-10 h-10 text-black bg-white rounded-full shadow">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" 
+                    viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" 
+                    class="w-5 h-5">
+                  <path stroke-linecap="round" stroke-linejoin="round" 
+                        d="M8.25 4.5 15.75 12l-7.5 7.5" />
+                </svg>
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+    </div>
+
+  </div>
+</section>
+
+<!--Section 3-->
+<section class="relative py-10 bg-gray-50">
+  <div class="relative px-6 mx-auto max-w-7xl">
+    
+    <!-- Top Right Arrows -->
+    <div class="absolute top-0 right-0 flex gap-2 mt-4 mr-4">
+      <!-- Back Button -->
+      <button class="flex items-center justify-center w-10 h-10 text-gray-500 bg-white rounded-full shadow">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" 
+             viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" 
+             class="w-5 h-5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+        </svg>
+      </button>
+
+      <!-- Forward Button -->
+      <button class="flex items-center justify-center w-10 h-10 text-gray-500 bg-white rounded-full shadow">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" 
+             viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" 
+             class="w-5 h-5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5 15.75 12l-7.5 7.5" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Heading with arrows on the left -->
+    <div class="flex items-center gap-4 mb-12 text-left">
+      <h1 class="text-3xl font-semibold text-black whitespace-pre-line animate-fade-left">
+        Trusted by the <span class="text-gray-600">best.</span>
+      </h1>
+    </div>
+
+    <!-- Subtext -->
+    <p class="mt-1 font-medium text-black animate-fade-left">
+      Our growth hackers are experts in identifying and capitalizing on the most.
+    </p>
+
+    <!-- Marquee / Trusted companies -->
+    <div class="mt-8 overflow-hidden">
+      <div class="flex gap-28 animate-marquee-right">
+        <div class="text-[20px] font-bold text-gray-700">MERCURY</div>
+        <div class="text-[20px] font-bold text-gray-700">remoteMiro</div>
+        <div class="text-[20px] font-bold text-gray-700">@BB</div>
+        <div class="text-[20px] font-bold text-gray-700">databricks</div>
+        <div class="text-[20px] font-bold text-gray-700">Linear</div>
+        <div class="text-[20px] font-bold text-gray-700">CIRCUS</div>
+        <!-- repeat for seamless scroll -->
+        <div class="text-[20px] font-bold text-gray-700">MERCURY</div>
+        <div class="text-[20px] font-bold text-gray-700">remoteMiro</div>
+        <div class="text-[20px] font-bold text-gray-700">@BB</div>
+        <div class="text-[20px] font-bold text-gray-700">databricks</div>
+        <div class="text-[20px] font-bold text-gray-700">Linear</div>
+        <div class="text-[20px] font-bold text-gray-700">CIRCUS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!--Section 4-->
+<section class="relative py-10 bg-white animate-fade-up">
+  <div relative px-6 mx-auto max-w-7xl>
+    <p class="text-4xl font-semibold leading-relaxed text-center whitespace-pre-line">
+      Whether you're an artist looking to sell your work
+      / or buyer seeking <span class="text-green-400">unique</span> pleces  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="inline w-10 h-10 text-black"><path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 0 0-5.78 1.128 2.25 2.25 0 0 1-2.4 2.245 4.5 4.5 0 0 0 8.4-2.245c0-.399-.078-.78-.22-1.128Zm0 0a15.998 15.998 0 0 0 3.388-1.62m-5.043-.025a15.994 15.994 0 0 1 1.622-3.395m3.42 3.42a15.995 15.995 0 0 0 4.764-4.648l3.876-5.814a1.151 1.151 0 0 0-1.597-1.597L14.146 6.32a15.996 15.996 0 0 0-4.649 4.763m3.42 3.42a6.776 6.776 0 0 0-3.42-3.42" /></svg> <span class="text-gray-500">connects
+      you to world of creativity <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="inline w-10 h-10 text-orange-600"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125" /></svg> commerce.</span> 
+    </p>
+    <div class="flex justify-center gap-5 mt-8">
+      <!-- Icon 1 Button -->
+      <button class="flex items-center justify-center w-16 h-16 bg-white border border-black rounded-lg shadow hover:bg-gray-100">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z" />
+        </svg>
+      </button>
+
+      <!-- Icon 2 Button -->
+      <button class="flex items-center justify-center w-16 h-16 bg-white border border-black rounded-lg shadow hover:bg-gray-100">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
+        </svg>
+      </button>
+
+      <!-- Icon 3 Button -->
+      <button class="flex items-center justify-center w-16 h-16 bg-white border border-black rounded-lg shadow hover:bg-gray-100">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845 8.51 6 9.473 6 10.608v2.513m6-4.871c1.355 0 2.697.056 4.024.166C17.155 8.51 18 9.473 18 10.608v2.513M15 8.25v-1.5m-6 1.5v-1.5m12 9.75-1.5.75a3.354 3.354 0 0 1-3 0 3.354 3.354 0 0 0-3 0 3.354 3.354 0 0 1-3 0 3.354 3.354 0 0 0-3 0 3.354 3.354 0 0 1-3 0L3 16.5m15-3.379a48.474 48.474 0 0 0-6-.371c-2.032 0-4.034.126-6 .371m12 0c.39.049.777.102 1.163.16 1.07.16 1.837 1.094 1.837 2.175v5.169c0 .621-.504 1.125-1.125 1.125H4.125A1.125 1.125 0 0 1 3 20.625v-5.17c0-1.08.768-2.014 1.837-2.174A47.78 47.78 0 0 1 6 13.12M12.265 3.11a.375.375 0 1 1-.53 0L12 2.845l.265.265Zm-3 0a.375.375 0 1 1-.53 0L9 2.845l.265.265Zm6 0a.375.375 0 1 1-.53 0L15 2.845l.265.265Z" />
+        </svg>
+      </button>
+    </div>
+
+  </div>
+  
+</section>
+
+<!--sECTION 5-->
+<!-- Stacked Cards Section -->
+<section class="relative w-full py-10 overflow-x-auto bg-gray-50 scrollbar-hide">
+  <div class="flex pt-10 mx-auto max-w-7xl animate-card">
+    
+    <!-- Card 1 (Top Left) -->
+    <div class="flex-shrink-0 mr-6 -translate-y-20 bg-white shadow-lg w-60 h-60 rounded-xl">
+      <img src="img/img1.jpg" alt="Art 1" class="object-cover w-full h-full rounded-xl" />
+    </div>
+
+    <!-- Card 2 -->
+    <div class="flex-shrink-0 mr-6 -translate-y-16 bg-white shadow-lg w-60 h-60 rounded-xl">
+      <img src="img/img2.jpg" alt="Art 2" class="object-cover w-full h-full rounded-xl" />
+    </div>
+
+    <!-- Card 3 -->
+    <div class="flex-shrink-0 mr-6 -translate-y-10 bg-white shadow-lg w-60 h-60 rounded-xl">
+      <img src="img/img3.jpg" alt="Art 3" class="object-cover w-full h-full rounded-xl" />
+    </div>
+
+    <!-- Card 4 -->
+    <div class="flex-shrink-0 mr-6 -translate-y-5 bg-white shadow-lg w-60 h-60 rounded-xl">
+      <img src="img/img4.jpg" alt="Art 4" class="object-cover w-full h-full rounded-xl" />
+    </div>
+
+    <!-- Card 5 (Bottom Right) -->
+    <div class="flex-shrink-0 bg-white shadow-lg w-60 h-60 rounded-xl">
+      <img src="img/img5.jpg" alt="Art 5" class="object-cover w-full h-full rounded-xl" />
+    </div>
+
+  </div>
+</section>
+
+<!--Seiction 6-->
+<section class="flex items-center justify-center min-h-screen px-8 bg-gray-200">
+  <div class="grid grid-cols-2 gap-12 p-8 shadow-sm bg-gray-50 max-w-7xl rounded-2xl">
+
+    <!-- Left Section -->
+    <div class="flex flex-col justify-between">
+      <!-- Text -->
+      <div>
+        <h1 class="text-4xl font-bold leading-snug animate-fade-left">
+          Our vision <br />
+          for any art technology.
+        </h1>
+        <p class="mt-4 text-gray-500 animate-fade-left">
+          Every piece of art tells a story. Echoes of Expression allows artists
+          to showcase their personal journeys through their work.
+        </p>
+        <button class="px-5 py-2 mt-6 text-white bg-gray-500 rounded-lg hover:bg-gray-200 animate-fade-left">
+          Read more
+        </button>
+      </div>
+
+      <!-- Icons -->
+      <div class="flex flex-wrap gap-4 mt-12">
+        <div class="flex items-center justify-center w-20 h-20 bg-white rounded-full shadow animate-fall" style="animation-delay:0ms"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 text-black"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3a6.75 6.75 0 00-6.64 5.525c-.08.388.22.725.62.725h.995a1.5 1.5 0 010 3h-.495c-.4 0-.7.337-.62.725A6.75 6.75 0 009.75 21c3.563 0 6.75-2.887 6.75-6.45V12a9 9 0 00-6.75-9z" /></svg></div>
+        <div class="flex items-center justify-center w-20 h-20 bg-white rounded-full shadow animate-fall" style="animation-delay:400ms"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 text-black"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.125-1.125a2.121 2.121 0 013 3l-9.75 9.75a4.243 4.243 0 01-1.591 1.027l-3.338 1.113a.75.75 0 01-.95-.95l1.113-3.338a4.243 4.243 0 011.027-1.591l9.364-9.364z" /></svg></div>
+        <div class="flex items-center justify-center w-20 h-20 bg-white rounded-full shadow animate-fall" style="animation-delay:800ms"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 text-black"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75h15M4.5 7.5h15M4.5 18h15" /></svg></div>
+        <div class="flex items-center justify-center w-20 h-20 bg-white rounded-full shadow animate-fall" style="animation-delay:1200ms"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 text-black"><path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5A4.5 4.5 0 1112 16.5 4.5 4.5 0 0112 7.5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M3 9.75v8.25a2.25 2.25 0 002.25 2.25h13.5A2.25 2.25 0 0021 18V9.75M3 9.75L6.75 6h10.5L21 9.75" /></svg></div>
+        <div class="flex items-center justify-center w-20 h-20 bg-white rounded-full shadow animate-fall" style="animation-delay:1600ms"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 text-black"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25V19.5A2.25 2.25 0 0117.25 21H6.75A2.25 2.25 0 014.5 18.75V5.25A2.25 2.25 0 016.75 3h7.5L19.5 8.25z" /></svg></div>
+        <div class="flex items-center justify-center w-20 h-20 bg-white rounded-full shadow animate-fall" style="animation-delay:2000ms"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"  stroke-width="1.5" stroke="currentColor" class="w-10 h-10text-black"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l-1.5-3m0 0L6 6m1.5 3h3M15 12l1.5-3m0 0L18 6m-1.5 3h-3M12 15.75l-1.5 3m0 0L9 21m1.5-2.25h3" /></svg></div>
+      </div>
+    </div>
+
+    <!-- Right Section -->
+    <div class="flex flex-col items-end">
+      <!-- Business Box -->
+      <div class="flex items-center justify-between h-20 px-4 text-black bg-white rounded-t-lg shadow w-96 animate-fade-up">
+        <span class="font-semibold">Business</span>
+        <button class="px-4 py-1 bg-gray-100 rounded-lg hover:bg-gray-200">+ Create</button>
+      </div>
+
+      <!-- Personal Box overlapping on Business -->
+      <div class="relative -mt-2 w-96 animate-fade-up">
+        <div class="flex items-center justify-between h-20 px-4 text-white bg-black rounded-t-lg shadow">
+          <span class="font-semibold">Personal</span>
+        </div>
+      </div>
+
+      <!-- Image Box with 6 Cards -->
+      <div class="grid grid-cols-3 grid-rows-2 gap-4 -mt-2 bg-white rounded-md w-96 h-96 animate-fade-up">
+        <!-- Top Row -->
+        <div class="bg-center bg-cover rounded-br-lg" style="background-image: url('img/img8.jpg');"></div>
+        <div class="bg-center bg-cover rounded-b-lg" style="background-image: url('img/img9.jpg');"></div>
+        <div class="bg-center bg-cover rounded-bl-lg" style="background-image: url('img/img10.jpg');"></div>
+
+        <!-- Bottom Row -->
+        <div class="bg-center bg-cover rounded-tr-lg" style="background-image: url('img/img11.jpg');"></div>
+        <div class="bg-center bg-cover rounded-t-lg" style="background-image: url('img/img12.jpg');"></div>
+        <div class="bg-center bg-cover rounded-tl-lg" style="background-image: url('img/img13.jpg');"></div>
+      </div>
+
+  </div>
+</section>
+
+<!--Section 7-->
+<section class="relative py-10 bg-white">
+    <div class="px-6 mx-auto max-w-7xl">
+
+      <!--1st row image bar-->
+      <div class="flex justify-between animate-marquee-right">
+        <div class="mb-4 bg-center bg-cover rounded-lg size-24 bounce delay-1" style="background-image: url('img/14.jpg');"></div>
+        <div class="mt-4 bg-center bg-cover rounded-lg size-24 bounce delay-2" style="background-image: url('img/15.jpg');"></div>
+        <div class="mb-4 bg-center bg-cover rounded-lg size-24 bounce delay-3" style="background-image: url('img/16.jpg');"></div>
+        <div class="mt-4 bg-center bg-cover rounded-lg size-24 bounce delay-4" style="background-image: url('img/17.jpg');"></div>
+        <div class="mb-4 bg-center bg-cover rounded-lg size-24 bounce delay-5" style="background-image: url('img/18.jpg');"></div>
+        <div class="mt-4 bg-center bg-cover rounded-lg size-24 bounce delay-6" style="background-image: url('img/19.jpg');"></div>
+        <div class="mb-4 bg-center bg-cover rounded-lg size-24 bounce delay-7" style="background-image: url('img/20.jpg');"></div>
+        <div class="mt-4 bg-center bg-cover rounded-lg size-24 bounce delay-8" style="background-image: url('img/21.jpg');"></div>
+        <div class="mb-4 bg-center bg-cover rounded-lg size-24 bounce delay-9" style="background-image: url('img/22.jpg');"></div>
+        <div class="mt-4 bg-center bg-cover rounded-lg size-24 bounce delay-10" style="background-image: url('img/23.jpg');"></div>
+      </div>
+
+      <!--Icon-->
+      <div class="flex justify-center mt-10 animate-fade-up">
+        <!-- Icon 1 Button -->
+        <button class="flex items-center justify-center w-16 h-16 bg-white border border-black rounded-lg shadow hover:bg-gray-100">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+            <!-- Glass -->
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 2h12l-1.5 18a3 3 0 0 1-3 2.5h-3a3 3 0 0 1-3-2.5L6 2z"/>
+            <!-- Liquid line -->
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 8h12"/>
+            <!-- Ice cubes -->
+            <rect x="9" y="10" width="3" height="3" rx="0.5" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="12" y="13" width="3" height="3" rx="0.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        </button>
+      </div>
+
+
+      <!--Middle text-->
+      <div>
+        <h1 class="text-6xl font-semibold text-center text-black whitespace-pre-line animate-fade-up">
+          You will find yourself
+          among us
+        </h1>
+        <p class="mt-5 text-[16px] font-medium text-center text-black whitespace-pre-line animate-fade-up">
+          Dive into a dynamic community where artists
+          and buyers seamlessly merge.
+        </p>
+      </div>
+
+       <!--last row image bar-->
+      <div class="flex justify-between mt-10 animate-marquee-left">
+        <div class="mb-4 bg-center bg-cover rounded-lg size-24 bounce delay-1" style="background-image: url('img/24.jpg');"></div>
+        <div class="mt-4 bg-center bg-cover rounded-lg size-24 bounce delay-2" style="background-image: url('img/25.jpg');"></div>
+        <div class="mb-4 bg-center bg-cover rounded-lg size-24 bounce delay-3" style="background-image: url('img/26.jpg');"></div>
+        <div class="mt-4 bg-center bg-cover rounded-lg size-24 bounce delay-4" style="background-image: url('img/27.jpg');"></div>
+        <div class="mb-4 bg-center bg-cover rounded-lg size-24 bounce delay-5" style="background-image: url('img/28.jpg');"></div>
+        <div class="mt-4 bg-center bg-cover rounded-lg size-24 bounce delay-6" style="background-image: url('img/29.jpg');"></div>
+        <div class="mb-4 bg-center bg-cover rounded-lg size-24 bounce delay-7" style="background-image: url('img/30.jpg');"></div>
+        <div class="mt-4 bg-center bg-cover rounded-lg size-24 bounce delay-8" style="background-image: url('img/31.jpg');"></div>
+        <div class="mb-4 bg-center bg-cover rounded-lg size-24 bounce delay-9" style="background-image: url('img/32.jpg');"></div>
+        <div class="mt-4 bg-center bg-cover rounded-lg size-24 bounce delay-10" style="background-image: url('img/33.jpg');"></div>
+        
+      </div>
+
+    </div>
+  </section>
+
+<!--Section 8-->
+<section class="relative py-10 bg-gray-50">
+    <div class="px-6 mx-auto max-w-7xl">
+      <div class="text-center text-[16px]">YOUR STORY TELING</div>
+      <div>
+        <h1 class="text-6xl font-semibold text-center text-black whitespace-pre-line animate-fade-up">
+          Every piece of art
+          tells a story
+        </h1>
+      </div>
+      <!--Card row 1-->
+        <div class="flex justify-center gap-x-24 gap-y-24 ">
+            <!-- Box 1 -->
+            <div class="mt-10 bg-white rounded-md w-96 grid grid-rows-[1fr_auto_auto_auto] overflow-hidden shadow-2xl">
+
+              <!-- 1st Row - Video Background with Play Now button overlay -->
+              <div class="relative w-full h-64 overflow-hidden rounded-t-md">
+                
+                <video class="object-cover w-full h-full" autoplay muted loop playsinline>
+                  <source src="img/drawing.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+
+                <!-- Play Now Button on top-left -->
+                <button class="absolute flex items-center gap-2 px-4 py-2 text-black bg-gray-200 rounded-full shadow top-4 left-4 hover:bg-gray-100">
+                  <!-- Play Icon -->
+                  <svg xmlns="http://www.w3.org/2000/svg" 
+                      fill="currentColor" 
+                      viewBox="0 0 24 24" 
+                      class="w-4 h-4">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                  Play Now
+                </button>
+
+              </div>
+
+              <!-- 2nd Row - Title -->
+              <div class="px-4 mt-4 text-xl font-semibold text-black">
+                Connect, Crete, Commerce
+              </div>
+
+              <!-- 3rd Row - Description -->
+              <div class="px-4 text-sm text-left text-black">
+                Offering buyers a chance to own a piece of that narrative ...
+              </div>
+
+              <!-- 4th Row - How it works Button -->
+              <div class="flex justify-start p-2">
+                <button class="flex items-center px-6 py-1 text-black border border-gray-600 rounded-full shadow hover:bg-gray-100">
+                  <!-- Play Icon -->
+                  <svg xmlns="http://www.w3.org/2000/svg" 
+                      fill="currentColor" 
+                      viewBox="0 0 24 24" 
+                      class="w-4 h-4">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                  How it works ?
+                </button>
+              </div>
+
+            </div>
+ 
+            <!--Box 2-->
+              <div class="mt-10 bg-white rounded-md w-96 grid grid-rows-[200px_auto_auto_auto] overflow-hidden shadow-2xl">
+  
+              <!-- 1st Row - Image -->
+              <div class="w-full h-full bg-center bg-cover" style="background-image: url('img/8.2.jpeg');"></div>
+
+              <!-- 2nd Row - Title -->
+              <div class="px-4 mt-4 text-xl font-semibold text-black">
+                Where Art Breathes Commerce
+              </div>
+
+              <!-- 3rd Row - Description -->
+              <div class="px-4 text-sm text-left text-black">
+                Artstic spinit with commercial viability. providng a platform where creativity...
+              </div>
+
+              <!-- 4th Row - How it works Button -->
+              <div class="flex justify-start p-2">
+                <button class="flex items-center px-6 py-1 text-black border border-gray-600 rounded-full shadow hover:bg-gray-100">
+                  Read more
+                </button>
+              </div>
+
+              </div>
+        </div>
+      <!--Card row 2-->
+        <div class="flex justify-center gap-x-24 gap-y-24">
+            <!--box 1-->
+              <div class="mt-10 bg-white rounded-md w-96 grid grid-rows-[200px_auto_auto_auto] overflow-hidden shadow-2xl">
+  
+              <!-- 1st Row - Image -->
+              <div class="w-full h-full bg-center bg-cover" style="background-image: url('img/8.3.jpeg');"></div>
+
+              <!-- 2nd Row - Title -->
+              <div class="px-4 mt-4 text-xl font-semibold text-black">
+                Spain Your Art into Gold
+              </div>
+
+              <!-- 3rd Row - Description -->
+              <div class="px-4 text-sm text-left text-black">
+                Unleash your artistic potential, where innovetional and creativity conuerge ...
+              </div>
+
+              <!-- 4th Row - How it works Button -->
+              <div class="flex justify-start p-2">
+                <button class="flex items-center px-6 py-1 text-black border border-gray-600 rounded-full shadow hover:bg-gray-100">
+                  Join uow
+                </button>
+              </div>
+
+              </div>
+            <!--Box 2-->
+              <div class="mt-10 bg-white rounded-md w-96 grid grid-rows-[200px_auto_auto_auto] overflow-hidden shadow-2xl">
+  
+              <!-- 1st Row - Image -->
+              <div class="w-full h-full bg-center bg-cover" style="background-image: url('img/8.4.jpeg');"></div>
+
+              <!-- 2nd Row - Title -->
+              <div class="px-4 mt-4 text-xl font-semibold text-black">
+                Where Art Breathes Commerce
+              </div>
+
+              <!-- 3rd Row - Description -->
+              <div class="px-4 text-sm text-left text-black">
+                Artstic spinit with commercial viability. providng a platform where creativity...
+              </div>
+
+              <!-- 4th Row - How it works Button -->
+              <div class="flex justify-start p-2">
+                <button class="flex items-center px-6 py-1 text-black border border-gray-600 rounded-full shadow hover:bg-gray-100">
+                  Read more
+                </button>
+              </div>
+
+              </div>
+        </div>
+   </div>  
+
+</section>
+
+<!--Section 9-->
+<section class="relative py-20 bg-white">
+  <div class="px-6 mx-auto max-w-7xl">
+    <!-- Section Header -->
+    <div class="flex items-center justify-between mb-8 animate-fade-left">
+      <div>
+        <p class="text-sm font-medium text-gray-500 uppercase">
+          Get more <span class="text-purple-500">closer</span>
+        </p>
+        <h2 class="mt-2 text-4xl font-bold text-gray-900">
+          Marketplace for Creativity
+        </h2>
+        <p class="max-w-md mt-2 text-gray-600">
+          In the realm of Artesnia, creativity knows no bounds, eternal
+          marketplace celebrates the timeless nature of art.
+        </p>
+      </div>
+      <button
+        class="px-6 py-2 text-white transition bg-purple-500 rounded-full hover:bg-purple-600">
+        View All
+      </button>
+    </div>
+
+    <!-- Artworks Grid -->
+    <div class="grid grid-cols-4 gap-6 animate-fade-up">
+      <!-- Artwork 1 -->
+      <div class="grid grid-rows-[auto_auto] gap-4">
+        <div
+          class="h-64 overflow-hidden transition-transform transform bg-center bg-cover rounded-lg shadow-lg hover:scale-105"
+          style="background-image: url('img/art1.jpg');"></div>
+        <p
+          class="w-3/4 px-6 py-2 mx-auto font-medium text-center text-white bg-black rounded-lg bg-opacity-70 whitespace-nowrap">
+          Artesnia Gap
+        </p>
+      </div>
+
+      <!-- Artwork 2 -->
+      <div class="grid grid-rows-[auto_auto] gap-4">
+        <div
+          class="h-64 overflow-hidden transition-transform transform bg-center bg-cover rounded-lg shadow-lg hover:scale-105"
+          style="background-image: url('img/art2.jpg');"></div>
+        <p
+          class="w-3/4 px-6 py-2 mx-auto font-medium text-center text-white bg-black rounded-lg bg-opacity-70 whitespace-nowrap">
+          Immortalise Works
+        </p>
+      </div>
+
+      <!-- Artwork 3 -->
+      <div class="grid grid-rows-[auto_auto] gap-4">
+        <div
+          class="h-64 overflow-hidden transition-transform transform bg-center bg-cover rounded-lg shadow-lg hover:scale-105"
+          style="background-image: url('img/art3.jpg');"></div>
+        <p
+          class="w-3/4 px-6 py-2 mx-auto font-medium text-center text-white bg-black rounded-lg bg-opacity-70 whitespace-nowrap">
+          Creativity Class
+        </p>
+      </div>
+
+      <!-- Artwork 4 -->
+      <div class="grid grid-rows-[auto_auto] gap-4">
+        <div
+          class="h-64 overflow-hidden transition-transform transform bg-center bg-cover rounded-lg shadow-lg hover:scale-105"
+          style="background-image: url('img/art4.jpg');"></div>
+        <p
+          class="w-3/4 px-6 py-2 mx-auto font-medium text-center text-white bg-black rounded-lg bg-opacity-70 whitespace-nowrap">
+          Celebrates Party
+        </p>
+      </div>
+    </div>
+
+    <!-- Buttons aligned with heading/artworks -->
+    <div class="flex gap-2 mt-8">
+      <!-- Back Button -->
+      <button
+        class="flex items-center justify-center w-10 h-10 text-gray-500 bg-white rounded-full shadow">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+          viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
+          class="w-5 h-5">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M15.75 19.5 8.25 12l7.5-7.5" />
+        </svg>
+      </button>
+
+      <!-- Forward Button -->
+      <button
+        class="flex items-center justify-center w-10 h-10 text-gray-500 bg-white rounded-full shadow">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+          viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
+          class="w-5 h-5">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M8.25 4.5 15.75 12l-7.5 7.5" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!--Section 10-->
+<section class="relative py-10 bg-gray-50">
+  <div class="px-6 mx-auto max-w-7xl">
+    <!--1st row image bar-->
+      <div class="flex justify-between .animate-marquee-right fade-in">
+        <div class="mb-4 bg-center bg-cover rounded-lg size-48 " style="background-image: url('img/101.jpg');"></div>
+        <div class="mt-4 bg-center bg-cover rounded-lg size-48 " style="background-image: url('img/102.jpg');"></div>
+        <div class="mb-4 bg-center bg-cover rounded-lg size-48 " style="background-image: url('img/103.jpg');"></div>
+        <div class="mt-4 bg-center bg-cover rounded-lg size-48 " style="background-image: url('img/104.jpg');"></div>
+        <div class="mb-4 bg-center bg-cover rounded-lg size-48 " style="background-image: url('img/105.jpg');"></div>
+      </div>
+      <!--2nd row image bar-->
+      <div class="flex justify-between .animate-marquee-right">
+        <div class="mb-4 bg-center bg-cover rounded-lg size-48 fade-in" style="background-image: url('img/106.jpg');"></div>
+        <div class="mt-4 bg-center bg-cover rounded-lg size-48 fade-in" style="background-image: url('img/107.jpg');"></div>
+        <div class="mb-4 bg-center bg-cover rounded-lg size-48 highlight-img" style="background-image: url('img/116.jpg');"></div>
+        <div class="mt-4 bg-center bg-cover rounded-lg size-48 fade-in" style="background-image: url('img/109.jpg');"></div>
+        <div class="mb-4 bg-center bg-cover rounded-lg size-48 fade-in" style="background-image: url('img/110.jpg');"></div>
+      </div>
+      <!--3rd row image bar-->
+      <div class="flex justify-between .animate-marquee-right fade-in">
+        <div class="mb-4 bg-center bg-cover rounded-lg size-48 " style="background-image: url('img/111.jpg');"></div>
+        <div class="mt-4 bg-center bg-cover rounded-lg size-48 " style="background-image: url('img/112.jpg');"></div>
+        <div class="mb-4 bg-center bg-cover rounded-lg size-48 " style="background-image: url('img/113.jpg');"></div>
+        <div class="mt-4 bg-center bg-cover rounded-lg size-48 " style="background-image: url('img/114.jpg');"></div>
+        <div class="mb-4 bg-center bg-cover rounded-lg size-48 " style="background-image: url('img/115.jpg');"></div>
+      </div>
+  </div>
+
+</section>
+
+<!--Section 11-->
+<section class="relative py-20 bg-white ">
+  <div class="px-6 mx-auto max-w-7xl">
+    <div class="flex items-center justify-between mb-8 .animate-fade-left">
+      <div>
+        <!--Icon-->
+      <div class="flex justify-start mb-10 animate-fade-up">
+        <!-- Icon 1 Button -->
+        <button class="flex items-center justify-center w-16 h-16 bg-white border border-black rounded-lg shadow hover:bg-gray-100">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+            <!-- Glass -->
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 2h12l-1.5 18a3 3 0 0 1-3 2.5h-3a3 3 0 0 1-3-2.5L6 2z"/>
+            <!-- Liquid line -->
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 8h12"/>
+            <!-- Ice cubes -->
+            <rect x="9" y="10" width="3" height="3" rx="0.5" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="12" y="13" width="3" height="3" rx="0.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        </button>
+      </div>
+
+        <h2 class="mt-2 text-4xl font-bold text-gray-900">
+          Membership
+        </h2>
+        <p class="mt-2 text-black whitespace-pre-line md">
+          Offering buyerss a chance to own a piece of that narrative.
+          This platform is where stories come alive thugh art.
+        </p>
+      </div>
+      <div class="flex items-center justify-between mt-44">
+        <!--card 1-->
+        <div class="grid flex-shrink-0 grid-rows-3 gap-2 p-6 -translate-y-20 shadow-lg bg-gray-50 w-60 h-60 rounded-xl -rotate-3">
+          <!-- Row 1: Monthly Text -->
+          <div class="flex items-center justify-start text-lg font-bold text-black">
+            Monthly
+          </div>
+          <!-- Row 2: Price with superscript/subscript -->
+          <div class="flex items-baseline justify-start">
+            <span class="text-base">$</span>
+            <span class="text-5xl font-extrabold align-super">9</span>
+            <span class="text-2xl align-sub">.99</span>
+          </div>
+          <!-- Row 3: Description -->
+          <div class="mt-8 text-sm text-left text-gray-700">
+            Regular Monthly Payment
+          </div>
+          
+        </div>
+
+        <!--card 2-->
+        <div class="grid flex-shrink-0 grid-rows-3 gap-2 p-6 -translate-y-20 bg-orange-500 shadow-lg w-60 h-60 rounded-xl">
+          <!-- Row 1: Monthly Text -->
+          <div class="flex items-center justify-start text-lg font-bold text-white">
+           Quarterly
+          </div>
+          <!-- Row 2: Price with superscript/subscript -->
+          <div class="flex items-baseline justify-start text-white">
+            <span class="text-base align-super">$</span>
+            <span class="text-5xl font-extrabold align-super">12</span>
+            <span class="text-2xl align-sub">.99</span>
+          </div>
+          <!-- Row 3: Description -->
+          <div class="mt-8 text-sm text-left text-white">
+            Regular Monthly Payment
+          </div>
+          
+        </div>
+
+        <!--card 3-->
+        <div class="grid flex-shrink-0 grid-rows-3 gap-2 p-6 -translate-y-20 shadow-lg bg-gray-50 w-60 h-60 rounded-xl">
+          <!-- Row 1: Monthly Text -->
+          <div class="flex items-center justify-start text-lg font-bold text-black ">
+            Annually
+          </div>
+          <!-- Row 2: Price with superscript/subscript -->
+          <div class="flex items-baseline justify-start">
+            <span class="text-base">$</span>
+            <span class="text-5xl font-extrabold align-super">19</span>
+            <span class="text-2xl align-sub">.99</span>
+          </div>
+          <!-- Row 3: Description -->
+          <div class="mt-8 text-sm text-left text-gray-700">
+            Plus 56% off for 1 year
+          </div>
+          
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--Section 12-->
+<section class="flex items-center justify-center min-h-screen px-8 bg-gray-200">
+  <div class="relative px-8 py-16 bg-yellow-300 shadow-sm max-w-7xl mx-auto rounded-2xl w-full h-[600px]">
+
+    <!-- Top Scrolling Text -->
+    <div class="absolute left-0 w-full overflow-hidden top-4 whitespace-nowrap">
+      <p class="text-4xl font-semibold md:text-6xl animate-marquee">
+        🚀 Ride your ride 🖼️ Inspired by people 🏂 New Art R... 🚀 Ride your ride 🖼️ Inspired by people 🏂 New Art R... 🚀 Ride your ride 🖼️ Inspired by people 🏂 New Art R... 🚀 Ride your ride 🖼️ Inspired by people 🏂 New Art R... 🚀 Ride your ride 🖼️ Inspired by people 🏂 New Art R... 🚀 Ride your ride 🖼️ Inspired by people 🏂 New Art R...
+      </p>
+    </div>
+
+    <!-- Bottom-left Icon Cluster -->
+    <div class="absolute flex flex-wrap gap-4 bottom-8 left-8">
+       <!-- Icons -->
+      <div class="flex flex-wrap gap-4 mt-12">
+        <div class="flex items-center justify-center w-20 h-20 bg-white rounded-full shadow animate-fall bounce delay-1" style="animation-delay:0ms"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 text-black"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3a6.75 6.75 0 00-6.64 5.525c-.08.388.22.725.62.725h.995a1.5 1.5 0 010 3h-.495c-.4 0-.7.337-.62.725A6.75 6.75 0 009.75 21c3.563 0 6.75-2.887 6.75-6.45V12a9 9 0 00-6.75-9z" /></svg></div>
+        <div class="flex items-center justify-center w-20 h-20 bg-white rounded-full shadow animate-fall bounce delay-2" style="animation-delay:400ms"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 text-black"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.125-1.125a2.121 2.121 0 013 3l-9.75 9.75a4.243 4.243 0 01-1.591 1.027l-3.338 1.113a.75.75 0 01-.95-.95l1.113-3.338a4.243 4.243 0 011.027-1.591l9.364-9.364z" /></svg></div>
+        <div class="flex items-center justify-center w-20 h-20 bg-white rounded-full shadow animate-fall bounce delay-3" style="animation-delay:800ms"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 text-black"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75h15M4.5 7.5h15M4.5 18h15" /></svg></div>
+        <div class="flex items-center justify-center w-20 h-20 bg-white rounded-full shadow animate-fall bounce delay-4" style="animation-delay:1200ms"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 text-black"><path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5A4.5 4.5 0 1112 16.5 4.5 4.5 0 0112 7.5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M3 9.75v8.25a2.25 2.25 0 002.25 2.25h13.5A2.25 2.25 0 0021 18V9.75M3 9.75L6.75 6h10.5L21 9.75" /></svg></div>
+        <div class="flex items-center justify-center w-20 h-20 bg-white rounded-full shadow animate-fall bounce delay-5" style="animation-delay:1600ms"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 text-black"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25V19.5A2.25 2.25 0 0117.25 21H6.75A2.25 2.25 0 014.5 18.75V5.25A2.25 2.25 0 016.75 3h7.5L19.5 8.25z" /></svg></div>
+        <div class="flex items-center justify-center w-20 h-20 bg-white rounded-full shadow animate-fall bounce delay-6" style="animation-delay:2000ms"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"  stroke-width="1.5" stroke="currentColor" class="w-10 h-10text-black"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l-1.5-3m0 0L6 6m1.5 3h3M15 12l1.5-3m0 0L18 6m-1.5 3h-3M12 15.75l-1.5 3m0 0L9 21m1.5-2.25h3" /></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 13 -->
+<section class="flex items-center justify-center min-h-screen px-8 py-5 bg-gray-200">
+  <div class="grid w-full grid-cols-2 gap-12 p-8 mx-auto shadow-sm bg-gray-50 max-w-7xl rounded-2xl">
+    
+    <!-- Card 1 -->
+    <div class="relative rounded-2xl overflow-hidden h-[700px] w-full .animate-fade-left">
+      <!-- Background Image -->
+      <div class="absolute inset-0 bg-center bg-cover" 
+          style="background-image: url('img/bg.jpg');">
+      </div>
+
+      <!-- Blur Row (Bottom Gradient Effect) -->
+      <div class="absolute bottom-0 left-0 right-0 flex flex-col justify-start p-6 text-white h-1/3 bg-black/40 backdrop-blur-md">
+        <h2 class="text-3xl font-bold">Meets <br/> new people</h2>
+        <p class="mt-2 text-sm whitespace-pre-line">
+          Creators and enthusiasts to share, 
+          discover, and purchase unique artworks,
+        </p>
+        <button
+        class="px-6 py-2 mt-2 text-black transition bg-white rounded-full">
+        Let's moot
+      </button>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="relative rounded-2xl overflow-hidden h-[700px] w-full .animate-fade-left">
+      <!-- Background Image -->
+      <div class="absolute inset-0 bg-center bg-cover" 
+          style="background-image: url('img/bg1.jpg');">
+      </div>
+
+      <!-- Blur Row (Bottom Gradient Effect) -->
+      <div class="absolute bottom-0 left-0 right-0 flex flex-col justify-start p-6 text-black h-1/3 bg-white/40 backdrop-blur-md">
+        <h2 class="text-3xl font-bold">Archive <br/>of new arts</h2>
+        <p class="mt-2 text-sm whitespace-pre-line">
+          Canvas Carousel is the platform where artists can ride the wave of 
+          creativity, showcasing their work to a broad audience.
+        </p>
+        <button
+        class="px-6 py-2 mt-2 text-white transition bg-black rounded-full">
+          Archives
+      </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!--Fotter-->
+<footer class="shadow-sm bg-gray-50 rounded-xl">
+  <div class="grid grid-cols-1 gap-8 px-6 py-12 mx-auto text-black max-w-7xl md:grid-cols-4">
+    
+    <!-- Left Section -->
+    <div>
+      <h2 class="mb-4 text-xl font-semibold">Our platform, your art.</h2>
+      <p class="mb-6 text-sm">
+        In the realm of Artnesia, creativity knows no bounds. 
+        This eternal marketplace celebrates the timeless nature of art.
+      </p>
+
+      <!-- 🔹 Icons Under Paragraph -->
+      <div class="flex mt-4 space-x-4 text-xl">
+        <a href="#" class="hover:text-blue-500"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="hover:text-pink-500"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="hover:text-green-600"><i class="fas fa-globe"></i></a>
+        <a href="#" class="hover:text-blue-700"><i class="fab fa-facebook"></i></a>
+      </div>
+    </div>
+
+    <!-- Column 1 -->
+    <div>
+      <h3 class="mb-3 font-medium">Get Started</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:underline">Create strategy <span class="ml-1 text-xs bg-red-500 text-white px-2 py-0.5 rounded-full">New</span></a></li>
+        <li><a href="#" class="hover:underline">Pricing</a></li>
+        <li><a href="#" class="hover:underline">Contact</a></li>
+        <li><a href="#" class="hover:underline">Solution</a></li>
+        <li><a href="#" class="hover:underline">E-Commerce</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 2 -->
+    <div>
+      <h3 class="mb-3 font-medium">Your Story</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:underline">Create Story</a></li>
+        <li><a href="#" class="hover:underline">Sell fast <span class="ml-1 text-xs text-black bg-gray-200 px-2 py-0.5 rounded-full">Soon</span></a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3 -->
+    <div>
+      <h3 class="mb-3 font-medium">Privacy & Policy</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:underline">Contact Us</a></li>
+        <li><a href="#" class="hover:underline">API <span class="ml-1 text-xs text-red-500 bg-red-100 px-2 py-0.5 rounded-full">New</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+    <div class="flex justify-between px-6 py-4 mx-auto text-sm text-black max-w-7xl">
+        <p>© 2024. All rights reserved.</p>
+          <!-- Bottom -->
+    <div class="border-t border-gray-200">
+        <!-- 🔹 Icons Under Paragraph -->
+        <div class="flex mt-4 space-x-4 text-xl">
+          <!-- Twitter -->
+          <a href="#" class="hover:text-blue-500" aria-label="Twitter">
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+              <path d="M23 3a10.9 10.9 0 01-3.14 1.53A4.48 4.48 0 0022.4.36a9.1 9.1 0 01-2.88 1.1 4.52 4.52 0 00-7.7 4.12A12.8 12.8 0 013 2.1a4.51 4.51 0 001.4 6.04A4.41 4.41 0 012.8 7.4v.05a4.52 4.52 0 003.63 4.42 4.5 4.5 0 01-2.04.08 4.52 4.52 0 004.22 3.14A9.06 9.06 0 012 19.54a12.79 12.79 0 006.92 2.03c8.3 0 12.84-7.1 12.84-13.26 0-.2 0-.42-.02-.63A9.22 9.22 0 0023 3z"/>
+            </svg>
+          </a>
+
+          <!-- Instagram -->
+          <a href="#" class="hover:text-pink-500" aria-label="Instagram">
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+              <path d="M7.5 2h9A5.5 5.5 0 0122 7.5v9A5.5 5.5 0 0116.5 22h-9A5.5 5.5 0 012 16.5v-9A5.5 5.5 0 017.5 2zm0 2A3.5 3.5 0 004 7.5v9A3.5 3.5 0 007.5 20h9a3.5 3.5 0 003.5-3.5v-9A3.5 3.5 0 0016.5 4h-9zm4.5 3.5a5 5 0 110 10 5 5 0 010-10zm0 2A3 3 0 1015 12a3 3 0 00-3-2.5zm5.75-2.75a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5z"/>
+            </svg>
+          </a>
+
+          <!-- Globe / Website -->
+          <a href="#" class="hover:text-green-600" aria-label="Website">
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+              <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm7.93 8h-3.16a15.52 15.52 0 00-1.13-4.23A8.03 8.03 0 0119.93 10zM12 4a13.47 13.47 0 011.61 6H10.4A13.47 13.47 0 0112 4zM4.07 10h3.16c.2-1.5.6-2.94 1.13-4.23A8.03 8.03 0 004.07 10zm0 4a8.03 8.03 0 004.29 4.23A15.52 15.52 0 017.23 14H4.07zm7.93 6a13.47 13.47 0 01-1.61-6h3.21A13.47 13.47 0 0112 20zm3.51-1.77A8.03 8.03 0 0019.93 14h-3.16c-.2 1.5-.6 2.94-1.13 4.23z"/>
+            </svg>
+          </a>
+
+          <!-- Facebook -->
+          <a href="#" class="hover:text-blue-700" aria-label="Facebook">
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+              <path d="M22 12a10 10 0 10-11.5 9.9v-7h-2v-3h2v-2.3c0-2 1.2-3.1 3-3.1.9 0 1.8.16 1.8.16v2h-1c-1 0-1.3.62-1.3 1.26V12h2.2l-.35 3h-1.85v7A10 10 0 0022 12z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+</body>
+</html>
